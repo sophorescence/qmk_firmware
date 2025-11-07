@@ -1,0 +1,20 @@
+name: Build GMMK Pro ISO (sosingsophorescence)
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: qmkfm/qmk_cli:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup QMK
+        run: |
+          qmk setup -y
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Compile
+        run: qmk compile -kb gmmk/pro/rev1/iso -km sosingsophorescence
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gmmk_pro_rev1_iso_sosingsophorescence
+          path: .build/*
+
