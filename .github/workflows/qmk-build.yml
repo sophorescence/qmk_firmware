@@ -17,3 +17,4 @@ jobs:
         with:
           name: gmmk_pro_rev1_iso_sosingsophorescence
           path: .build/*
+
